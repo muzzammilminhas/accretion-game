@@ -667,6 +667,13 @@ function physicsStep(dt){
       toRemove.add(a.id); toRemove.add(b.id);
       if (isSupernova){
         score += SUPERNOVA_SCORE;
+        const starTier = TIERS.length-1;
+        const savx = ((a.x-a.px)+(b.x-b.px))*0.25;
+        const savy = ((a.y-a.py)+(b.y-b.py))*0.25;
+        balls.push({
+          id: idCounter++, x: mx, y: my, px: mx-savx, py: my-savy,
+          r: TIERS[starTier].r, tier: starTier, settled:false, restTimer:0, dangerTime:0
+        });
         spawnFlash(mx, my, "#FFF9E8", 0.5);
         spawnBurst(mx, my, "#FFF6DE", 40, 380, 0.9, 3, 7);
         spawnBurst(mx, my, "#FFC24B", 30, 260, 1.1, 2.5, 6);
